@@ -37,7 +37,7 @@ export class TestExecutionService {
     const run = await this.testRunsService.record(endpoint, result);
 
     if (!run.passed) {
-      await this.alertsService.notifyFailure(endpoint, run);
+      void this.alertsService.notifyFailure(endpoint, run);
     }
 
     return run;
