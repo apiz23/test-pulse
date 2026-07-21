@@ -5,6 +5,7 @@ import { Environment } from '../environments/entities/environment.entity';
 import { TestRun } from './entities/test-run.entity';
 import { TestRunnerService } from './test-runner.service';
 import { TestRunsService } from './test-runs.service';
+import { AlertsService } from './alerts.service';
 import { getByPath, resolveEndpoint } from './utils';
 
 const ENDPOINTS_TABLE = 'tp_endpoints';
@@ -22,6 +23,7 @@ export class TestExecutionService {
     private readonly supabaseService: SupabaseService,
     private readonly testRunnerService: TestRunnerService,
     private readonly testRunsService: TestRunsService,
+    private readonly alertsService: AlertsService,
   ) {}
 
   async execute(endpoint: Endpoint): Promise<TestRun> {
@@ -32,7 +34,13 @@ export class TestExecutionService {
     );
     const resolved = resolveEndpoint(endpoint, vars);
     const result = await this.testRunnerService.run(resolved);
-    return this.testRunsService.record(endpoint, result);
+    const run = await this.testRunsService.record(endpoint, result);
+
+    if (!run.passed) {
+      await this.alertsService.notifyFailure(endpoint, run);
+    }
+
+    return run;
   }
 
   private async resolveVariables(

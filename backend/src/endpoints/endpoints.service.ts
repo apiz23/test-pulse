@@ -76,6 +76,7 @@ export class EndpointsService {
         depends_on_endpoint_id: dto.dependsOnEndpointId ?? null,
         extract_variable_name: dto.extractVariableName ?? null,
         extract_variable_path: dto.extractVariablePath ?? null,
+        alert_webhook_url: dto.alertWebhookUrl ?? null,
       })
       .select('*')
       .single()) as SupabaseResult<Endpoint>;
@@ -130,6 +131,9 @@ export class EndpointsService {
         }),
         ...(dto.extractVariablePath !== undefined && {
           extract_variable_path: dto.extractVariablePath,
+        }),
+        ...(dto.alertWebhookUrl !== undefined && {
+          alert_webhook_url: dto.alertWebhookUrl,
         }),
         updated_at: new Date().toISOString(),
       })
