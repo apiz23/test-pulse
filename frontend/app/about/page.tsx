@@ -7,6 +7,8 @@ import {
   Link2,
   ListChecks,
   Ruler,
+  TrendingUp,
+  Webhook,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -32,7 +34,7 @@ const STEPS = [
   {
     n: "03",
     title: "Track it over time",
-    body: "Every run is logged — timestamp, status, timing, pass/fail. History is filterable by date and outcome, and exportable to CSV.",
+    body: "Every run is logged — timestamp, status, timing, pass/fail. History is filterable by date and outcome, and exportable to CSV or Excel.",
   },
   {
     n: "04",
@@ -71,6 +73,18 @@ const POWERS = [
     title: "Bulk run",
     body: "Run every saved endpoint in one pass, three at a time, with a live progress bar for the whole batch.",
     sample: "Run all →",
+  },
+  {
+    icon: Webhook,
+    title: "Failure alerts",
+    body: "Set a webhook per endpoint and get notified the moment a run fails — Slack, Discord, or anything that takes a POST.",
+    sample: "POST → on fail",
+  },
+  {
+    icon: TrendingUp,
+    title: "Response-time trends",
+    body: "Every run's timing plotted over time, color-coded by pass/fail, so a slow creep shows up before it's an outage.",
+    sample: "ms over time",
   },
 ];
 
@@ -212,7 +226,7 @@ export default function AboutPage() {
         <h2 className="font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
           Core testing power
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {POWERS.map((power) => (
             <Card key={power.title} className="gap-3 py-4">
               <CardContent className="flex flex-col gap-2">
