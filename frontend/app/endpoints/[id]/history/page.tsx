@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { RunDiffView } from "@/components/RunDiffView";
 import { RunHistoryList } from "@/components/RunHistoryList";
+import { ResponseTimeChart } from "@/components/ResponseTimeChart";
 import { ExportRunsButton } from "@/components/ExportRunsButton";
 import { DateField } from "@/components/DateField";
 import {
@@ -94,6 +95,8 @@ export default async function EndpointHistoryPage({
           <ExportRunsButton runs={runs} endpointName={endpoint.name} />
         </div>
       </form>
+
+      <ResponseTimeChart runs={runs} />
 
       {runs.length >= 2 && <RunDiffView latest={runs[0]} previous={runs[1]} />}
 
