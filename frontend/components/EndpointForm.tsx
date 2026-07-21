@@ -98,6 +98,9 @@ export function EndpointForm({
   const [extractVariablePath, setExtractVariablePath] = useState(
     endpoint?.extract_variable_path ?? "",
   );
+  const [alertWebhookUrl, setAlertWebhookUrl] = useState(
+    endpoint?.alert_webhook_url ?? "",
+  );
   const [schedulePreset, setSchedulePreset] = useState<
     (typeof SCHEDULE_PRESETS)[number]["value"]
   >(matchSchedulePreset(endpoint?.schedule_cron, endpoint?.schedule_enabled));
@@ -154,6 +157,7 @@ export function EndpointForm({
           dependsOnEndpointId !== "none" ? extractVariableName.trim() : null,
         extractVariablePath:
           dependsOnEndpointId !== "none" ? extractVariablePath.trim() : null,
+        alertWebhookUrl: alertWebhookUrl.trim() || null,
       };
     } catch (err) {
       setError((err as Error).message);
@@ -456,6 +460,26 @@ export function EndpointForm({
               onChange={(e) => setExpectedJsonSchema(e.target.value)}
               rows={4}
               placeholder='{ "type": "object", "required": ["status"] }'
+              className="font-mono"
+            />
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>Alerts</CardTitle>
+          <CardDescription>Get notified when a run fails.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="alertWebhookUrl">Failure webhook URL (optional)</Label>
+            <Input
+              id="alertWebhookUrl"
+              type="url"
+              value={alertWebhookUrl}
+              onChange={(e) => setAlertWebhookUrl(e.target.value)}
+              placeholder="https://hooks.slack.com/services/..."
               className="font-mono"
             />
           </div>
