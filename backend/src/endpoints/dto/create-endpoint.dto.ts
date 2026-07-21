@@ -71,4 +71,8 @@ export class CreateEndpointDto {
   @IsOptional()
   @IsString()
   extractVariablePath?: string | null;
+
+  @IsOptional()
+  @IsUrl({ require_tld: false })
+  alertWebhookUrl?: string | null;
 }

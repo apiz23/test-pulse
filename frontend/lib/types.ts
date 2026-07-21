@@ -17,6 +17,7 @@ export interface Endpoint {
   depends_on_endpoint_id: string | null;
   extract_variable_name: string | null;
   extract_variable_path: string | null;
+  alert_webhook_url: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -37,6 +38,7 @@ export interface EndpointInput {
   dependsOnEndpointId?: string | null;
   extractVariableName?: string | null;
   extractVariablePath?: string | null;
+  alertWebhookUrl?: string | null;
 }
 
 export interface Environment {
