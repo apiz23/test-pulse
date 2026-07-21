@@ -1,7 +1,7 @@
 "use client";
 
-import { format } from "date-fns";
 import { TestRun } from "@/lib/types";
+import { formatRunAt } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { RunDiffView } from "@/components/RunDiffView";
@@ -22,10 +22,6 @@ function statusColor(statusCode: number | null): string {
   if (statusCode === null || statusCode >= 500) return "text-destructive";
   if (statusCode >= 300) return "text-warning";
   return "text-success";
-}
-
-function formatRunAt(runAt: string): string {
-  return format(new Date(runAt), "M/d/yyyy, h:mm:ss a");
 }
 
 export function RunHistoryList({ runs }: { runs: TestRun[] }) {
